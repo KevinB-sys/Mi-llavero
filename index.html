@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi llavero personal - Gestión Segura</title>
+    
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/128/4438/4438690.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            line-height: 1.6;
+            overflow-x: hidden; /* Evita scroll horizontal por animaciones */
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 2rem 1rem; 
+            text-align: center;
+            border-bottom: 4px solid var(--primary-dark); 
+        }
+
+        .container {
+            max-width: 1100px; /* Un poco más ancho para que quepan los pasos */
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin: 0 0 0.5rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .hero-icon {
+            width: 40px;
+            height: auto;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 3px solid var(--primary);
+        }
+
+        .feature-card i {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .download-section {
+            text-align: center;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            gap: 10px;
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-download:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        /* --- NUEVA SECCIÓN DE PASOS ANIMADOS --- */
+        .steps-section {
+            margin-top: 2rem;
+            padding-bottom: 2rem;
+        }
+
+        .steps-section h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-dark);
+            font-size: 2rem;
+        }
+
+        /* Definición de la animación de flotación */
+        @keyframes floatCard {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px); /* Se mueve hacia arriba */
+            }
+        }
+
+        .step-list {
+            display: grid;
+            /* Columnas responsivas: se ponen una al lado de la otra */
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            perspective: 1000px;
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column; /* Elementos uno debajo del otro dentro de la tarjeta */
+            align-items: center;
+            text-align: center;
+            background: var(--white);
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            /* Cambio el borde lateral por uno superior para el formato tarjeta */
+            border-left: none;
+            border-top: 6px solid var(--primary);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            height: 100%; /* Que todas tengan la misma altura */
+            
+            /* Aplicando la animación */
+            animation: floatCard 4s ease-in-out infinite;
+        }
+
+        /* Retrasos escalonados para que no se muevan todos a la vez */
+        .step-item:nth-child(1) { animation-delay: 0s; }
+        .step-item:nth-child(2) { animation-delay: 0.5s; }
+        .step-item:nth-child(3) { animation-delay: 1s; }
+        .step-item:nth-child(4) { animation-delay: 1.5s; }
+        .step-item:nth-child(5) { animation-delay: 2s; }
+
+
+        .step-number {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            width: 50px; /* Más grande */
+            height: 50px; /* Más grande */
+            font-size: 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0; /* Quitamos margen derecho */
+            margin-bottom: 1.5rem; /* Añadimos margen inferior */
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4);
+            font-weight: 800;
+        }
+        
+        .step-item p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* --- FIN SECCIÓN PASOS --- */
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #1e293b;
+            color: #94a3b8;
+            margin-top: 4rem;
+            border-top: 4px solid var(--primary);
+        }
+
+        .warning {
+            color: #e11d48;
+            font-weight: 700;
+            background: #fff1f2;
+            padding: 2px 8px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="hero">
+            <h1>
+                <img src="https://cdn-icons-png.flaticon.com/128/4438/4438690.png" alt="Logo seguridad" class="hero-icon">
+                Mi llavero personal
+            </h1>
+            <p class="description">Administra tus contraseñas y sincroniza con tus emails de forma segura.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="features">
+            <div class="feature-card">
+                <i class="fas fa-vault"></i>
+                <h3>Almacenamiento Seguro</h3>
+                <p>Guarda todas tus claves cifradas en un solo lugar.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-envelope-circle-check"></i>
+                <h3>Sincronización Email</h3>
+                <p>Envía y respalda accesos con tus correos electrónicos.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-key"></i>
+                <h3>Administración Total</h3>
+                <p>Gestiona, actualiza y organiza tus credenciales.</p>
+            </div>
+        </section>
+
+        <section class="download-section">
+            <h2>Descarga la aplicación para Windows</h2>
+            <p>Tu seguridad empieza aquí.</p>
+            <br>
+            <a href="downloads/gestor.exe" class="btn-download" download>
+                <i class="fab fa-windows"></i> Descargar ahora
+            </a>
+        </section>
+
+        <section class="steps-section">
+            <h2>Pasos para la instalación</h2>
+            <div class="step-list">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <p>Haz <strong>clic en el botón azul</strong> "Descargar ahora" de arriba.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <p>Ve a tus descargas y haz <strong>doble clic</strong> en el archivo descargado.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <p>Si Windows pregunta, selecciona <strong>"Ejecutar de todas formas"</strong>.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <p>IMPORTANTE: Crea tu <span class="warning">Clave Maestra</span>. Sin ella no entras.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">5</div>
+                    <p>¡Listo! Agrega tus contraseñas y ponles un nombre.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Desarrollado por <strong>Kevin Barragan 2026</strong></p>
+    </footer>
+
+</body>
+</html>
